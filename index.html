@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Tiến độ Kỳ họp HĐND</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'state-blue': '#00529C',
+                        'state-green': '#007A33',
+                        'bg-light': '#F3F4F6'
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; }
+        .sidebar { transition: all 0.3s; }
+        /* Tùy chỉnh thanh cuộn cho bảng */
+        .table-container::-webkit-scrollbar { width: 6px; height: 6px; }
+        .table-container::-webkit-scrollbar-track { background: #f1f1f1; }
+        .table-container::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
+        .table-container::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <aside class="sidebar w-64 bg-state-blue text-white flex flex-col hidden md:flex shrink-0">
+        <div class="h-16 flex items-center justify-center border-b border-blue-800">
+            <h1 class="text-lg font-bold text-center leading-tight tracking-wider uppercase mt-2">HĐND TỈNH<br><span class="text-xs text-blue-200">Kỳ họp thứ Hai - Khóa XI</span></h1>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <a href="#" class="flex items-center px-6 py-3 bg-blue-800 border-l-4 border-state-green text-white font-medium">
+                        <i class="fas fa-tachometer-alt w-6"></i> Tổng quan
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-blue-800 text-xs text-blue-300 text-center">
+            Dữ liệu: 09h00 - 17/6/2026
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-6 z-10 shrink-0">
+            <div class="flex items-center">
+                <button class="md:hidden text-gray-500 hover:text-gray-700 mr-4">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <h2 class="text-xl font-bold text-gray-800 hidden sm:block">BÁO CÁO TIẾN ĐỘ CHUẨN BỊ NỘI DUNG KỲ HỌP</h2>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-sm text-gray-600 font-medium"><i class="fas fa-clock mr-1"></i> 17/06/2026</span>
+                <div class="w-8 h-8 rounded-full bg-state-blue flex items-center justify-center text-white font-bold">VP</div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-6 bg-slate-50">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+                <div class="bg-white rounded-lg shadow p-4 border-l-4 border-blue-500">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Tổng nội dung</p>
+                            <p class="text-2xl font-bold text-gray-800">30</p>
+                        </div>
+                        <div class="p-3 bg-blue-100 text-blue-600 rounded-full"><i class="fas fa-file-alt"></i></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Đăng ký trình kỳ họp</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-4 border-l-4 border-indigo-500">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Nghị quyết</p>
+                            <p class="text-2xl font-bold text-gray-800">16</p>
+                        </div>
+                        <div class="p-3 bg-indigo-100 text-indigo-600 rounded-full"><i class="fas fa-gavel"></i></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Văn bản quy phạm</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-4 border-l-4 border-state-green">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Đã trình UBND</p>
+                            <p class="text-2xl font-bold text-gray-800">29</p>
+                        </div>
+                        <div class="p-3 bg-green-100 text-state-green rounded-full"><i class="fas fa-check-circle"></i></div>
+                    </div>
+                    <p class="text-xs text-green-600 mt-2"><i class="fas fa-arrow-up"></i> Đạt 96.7%</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-4 border-l-4 border-purple-500">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Đã gửi HĐND tỉnh</p>
+                            <p class="text-2xl font-bold text-gray-800">14</p>
+                        </div>
+                        <div class="p-3 bg-purple-100 text-purple-600 rounded-full"><i class="fas fa-paper-plane"></i></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Hoàn thành thủ tục</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-4 border-l-4 border-red-500 bg-red-50">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-medium text-red-600">Chưa trình UBND</p>
+                            <p class="text-2xl font-bold text-red-700">01</p>
+                        </div>
+                        <div class="p-3 bg-red-200 text-red-600 rounded-full"><i class="fas fa-exclamation-circle"></i></div>
+                    </div>
+                    <p class="text-xs text-red-600 mt-2 font-medium">Sở Tài chính</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <h3 class="text-md font-bold text-gray-700 mb-4 text-center">TRẠNG THÁI 30 HỒ SƠ</h3>
+                    <div class="relative h-64">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-lg shadow lg:col-span-2">
+                    <h3 class="text-md font-bold text-gray-700 mb-4">TIẾN ĐỘ THEO LÃNH ĐẠO CHỈ ĐẠO</h3>
+                    <div class="relative h-64 w-full">
+                        <canvas id="leaderChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow overflow-hidden flex flex-col" style="max-height: 800px;">
+                
+                <div class="px-4 py-4 border-b border-gray-200 bg-slate-50 shrink-0 flex flex-col xl:flex-row gap-4 justify-between items-start xl:items-center">
+                    
+                    <div class="flex flex-col lg:flex-row gap-3 w-full">
+                        <div class="relative flex-1 lg:max-w-xs">
+                            <input type="text" id="searchInput" placeholder="Tìm theo nội dung, cơ quan, phòng..." class="w-full pl-9 pr-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-state-blue border-gray-300">
+                            <i class="fas fa-search absolute left-3 top-2.5 text-gray-400"></i>
+                        </div>
+
+                        <div class="inline-flex rounded-md shadow-sm" role="group">
+                            <button type="button" data-filter-group="progress" data-filter-value="all" class="px-4 py-2 text-sm font-medium text-white bg-state-blue border border-gray-300 rounded-l-md hover:bg-blue-800 transition">
+                                Tất cả tiến độ
+                            </button>
+                            <button type="button" data-filter-group="progress" data-filter-value="submitted" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border-t border-b border-gray-300 hover:bg-gray-100 transition">
+                                Đã trình
+                            </button>
+                            <button type="button" data-filter-group="progress" data-filter-value="unsubmitted" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-r-md hover:bg-gray-100 transition">
+                                Chưa trình
+                            </button>
+                        </div>
+
+                        <div class="inline-flex rounded-md shadow-sm" role="group">
+                            <button type="button" data-filter-group="type" data-filter-value="all" class="px-4 py-2 text-sm font-medium text-white bg-state-blue border border-gray-300 rounded-l-md hover:bg-blue-800 transition">
+                                Mọi loại
+                            </button>
+                            <button type="button" data-filter-group="type" data-filter-value="resolution" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border-t border-b border-gray-300 hover:bg-gray-100 transition">
+                                Nghị quyết
+                            </button>
+                            <button type="button" data-filter-group="type" data-filter-value="report" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-r-md hover:bg-gray-100 transition">
+                                Báo cáo / khác
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 shrink-0">
+                        <button id="resetBtn" class="bg-gray-200 text-gray-700 px-3 py-2 rounded text-sm hover:bg-gray-300 transition whitespace-nowrap" title="Đặt lại tìm kiếm">
+                            <i class="fas fa-undo"></i> Đặt lại
+                        </button>
+                        <button class="bg-state-green text-white px-4 py-2 rounded text-sm hover:bg-green-700 transition whitespace-nowrap">
+                            <i class="fas fa-file-excel mr-1"></i> Xuất
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="overflow-auto table-container flex-1">
+                    <table class="min-w-full divide-y divide-gray-200 text-sm" id="dataTable">
+                        <thead class="bg-gray-100 sticky top-0 z-10 shadow-sm">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-12">STT</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider w-2/5">Nội dung</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Cơ quan chủ trì</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">VP Theo dõi</th>
+                                <th class="px-4 py-3 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">Trạng thái</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Ghi chú</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody" class="bg-white divide-y divide-gray-200">
+                            
+                            <tr class="bg-blue-50 font-bold text-state-blue group-header">
+                                <td class="px-4 py-2 text-center">I</td>
+                                <td colspan="5" class="px-4 py-2">CÁC NỘI DUNG THUỘC LĨNH VỰC ĐỒNG CHÍ CHỦ TỊCH UBND TỈNH CHỈ ĐẠO (03 nội dung)</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">1</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Báo cáo của UBND tỉnh về tình hình thực hiện công tác phòng, chống tội phạm và vi phạm pháp luật 6 tháng đầu năm 2026...</td>
+                                <td class="px-4 py-3 text-gray-600">Công an tỉnh</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Khoa<br><span class="text-xs text-gray-400">Nội chính</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Báo cáo số 211/BC-UBND ngày 10/6/2026</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">2</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Báo cáo của UBND tỉnh về tình hình thực hiện công tác phòng, chống tham nhũng, tiêu cực 6 tháng đầu năm 2026...</td>
+                                <td class="px-4 py-3 text-gray-600">Thanh tra tỉnh</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Khoa<br><span class="text-xs text-gray-400">Nội chính</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Báo cáo số 226/BC-UBND ngày 16/6/2026</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">3</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Báo cáo chỉ đạo, điều hành của UBND tỉnh 6 tháng đầu năm 2026</td>
+                                <td class="px-4 py-3 text-gray-600">Văn phòng UBND</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Tổng hợp</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-orange-100 text-orange-800">Lấy ý kiến TV UBND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đang lấy ý kiến thành viên UBND tỉnh</td>
+                            </tr>
+
+                            <tr class="bg-blue-50 font-bold text-state-blue group-header">
+                                <td class="px-4 py-2 text-center">II</td>
+                                <td colspan="5" class="px-4 py-2">LĨNH VỰC Đ/C HỒ THỊ NGUYÊN THẢO - PHÓ CHỦ TỊCH THƯỜNG TRỰC UBND TỈNH (04 nội dung)</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">4</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Báo cáo thực hiện các Kết luận của Chủ tọa Kỳ họp tại Kỳ họp thứ 28...</td>
+                                <td class="px-4 py-3 text-gray-600">Văn phòng UBND</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Tổng hợp</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Báo cáo số 186/BC-UBND ngày 28/5/2026</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">5</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Báo cáo về trả lời kiến nghị của cử tri trong đợt tiếp xúc cử tri với người ứng cử đại biểu HĐND tỉnh khóa XI</td>
+                                <td class="px-4 py-3 text-gray-600">Văn phòng UBND</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Tổng hợp</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Báo cáo số 163/BC-UBND ngày 13/5/2026</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">6</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Báo cáo kết quả công tác tiếp công dân, giải quyết khiếu nại, tố cáo 6 tháng đầu năm 2026...</td>
+                                <td class="px-4 py-3 text-gray-600">Thanh tra tỉnh</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Khoa<br><span class="text-xs text-gray-400">Nội chính</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Báo cáo số 212/BC-UBND ngày 11/6/2026</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">7</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết quy định chính sách hỗ trợ Tổ Công nghệ số cộng đồng trên địa bàn tỉnh</td>
+                                <td class="px-4 py-3 text-gray-600">Sở KH & CN</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Khánh<br><span class="text-xs text-gray-400">Khoa giáo - VX</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-blue-100 text-blue-800">Xin ý kiến Đảng ủy</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đã trình Đảng ủy UBND tỉnh tại Tờ trình số 212/TTr-UBND ngày 16/6/2026</td>
+                            </tr>
+
+                            <tr class="bg-blue-50 font-bold text-state-blue group-header">
+                                <td class="px-4 py-2 text-center">III</td>
+                                <td colspan="5" class="px-4 py-2">LĨNH VỰC ĐỒNG CHÍ NGUYỄN THIÊN VĂN - PHÓ CHỦ TỊCH UBND TỈNH CHỈ ĐẠO (11 nội dung)</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">8</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết phân bổ kế hoạch vốn đầu tư phát triển... Chương trình MTQG</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Tài chính</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Thượng<br><span class="text-xs text-gray-400">Đầu tư - KT</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-yellow-100 text-yellow-800">Xin ý kiến BTVTU</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đảng ủy UBND có Tờ trình số 453-TTr/ĐU xin ý kiến BTVTU</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">9</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết quy định chính sách hỗ trợ chuyển đổi nghề, giải bản tàu cá...</td>
+                                <td class="px-4 py-3 text-gray-600">Sở NN & PTNT</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Hùng<br><span class="text-xs text-gray-400">NN & MT</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-blue-100 text-blue-800">Xin ý kiến Đảng ủy</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đã trình BTV Đảng ủy UBND tại Tờ trình số 183/TTr-UBND</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">10</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết quy định mức hỗ trợ khắc phục dịch bệnh động vật</td>
+                                <td class="px-4 py-3 text-gray-600">Sở NN & PTNT</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Hùng<br><span class="text-xs text-gray-400">NN & MT</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-yellow-100 text-yellow-800">Xin ý kiến BTVTU</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đảng ủy UBND có Tờ trình số 436-TTr/ĐU xin ý kiến BTVTU</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">11</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết quy định nội dung chi và mức chi hỗ trợ cho các hoạt động khuyến nông</td>
+                                <td class="px-4 py-3 text-gray-600">Sở NN & PTNT</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Hùng<br><span class="text-xs text-gray-400">NN & MT</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-blue-100 text-blue-800">Xin ý kiến Đảng ủy</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đã trình BTV ĐU UBND tại Tờ trình số 198/TTr-UBND</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">12</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết quy định mức hỗ trợ khôi phục sản xuất vùng bị thiệt hại do thiên tai...</td>
+                                <td class="px-4 py-3 text-gray-600">Sở NN & PTNT</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Hùng<br><span class="text-xs text-gray-400">NN & MT</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-blue-100 text-blue-800">Xin ý kiến Đảng ủy</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đã có Tờ trình số 197/TTr-UBND gửi Đảng ủy UBND</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">13</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết Hỗ trợ kinh phí khám, chữa bệnh, nghỉ dưỡng sức... dịp Tết Nguyên Đán</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Y tế</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Khoa giáo - VX</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-yellow-100 text-yellow-800">Xin ý kiến BTVTU</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đảng ủy UBND có Tờ trình số 448-TTr/ĐU xin ý kiến BTVTU</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">14</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Báo cáo kết quả thực hiện Chương trình MTQG về giảm nghèo bền vững giai đoạn 2021-2025</td>
+                                <td class="px-4 py-3 text-gray-600">Sở NN & PTNT</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Hùng<br><span class="text-xs text-gray-400">NN & MT</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Báo cáo số 215/BC-UBND ngày 11/6/2026</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">15</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết quy định mức chi tổ chức các kỳ thi, hội thi, hội khỏe Phù Đổng...</td>
+                                <td class="px-4 py-3 text-gray-600">Sở GD & ĐT</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Khoa giáo - VX</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-blue-100 text-blue-800">Xin ý kiến Đảng ủy</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đã trình Đảng ủy UBND tại Tờ trình số 202/TTr-UBND</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">16</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết quy định nhân sự, kinh phí dạy tiếng Việt cho trẻ em DTTS trước khi vào lớp Một</td>
+                                <td class="px-4 py-3 text-gray-600">Sở GD & ĐT</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Khoa giáo - VX</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-blue-100 text-blue-800">Xin ý kiến Đảng ủy</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đã trình Đảng ủy UBND tại Tờ trình số 203/TTr-UBND</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">17</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Báo cáo kết quả thực hiện chính sách thu hút, đào tạo đãi ngộ bác sĩ (NQ số 12/2019/NQ-HĐND)</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Y tế</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Khoa giáo - VX</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đã ký gửi HĐND tỉnh</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">18</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Báo cáo kết quả thực hiện Chương trình giáo dục phổ thông năm 2018</td>
+                                <td class="px-4 py-3 text-gray-600">Sở GD & ĐT</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Khoa giáo - VX</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Báo cáo số 222/BC-UBND ngày 12/6/2026</td>
+                            </tr>
+
+                            <tr class="bg-blue-50 font-bold text-state-blue group-header">
+                                <td class="px-4 py-2 text-center">IV</td>
+                                <td colspan="5" class="px-4 py-2">LĨNH VỰC ĐỒNG CHÍ TRƯƠNG CÔNG THÁI - PHÓ CHỦ TỊCH UBND TỈNH CHỈ ĐẠO (07 nội dung)</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">19</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Báo cáo kết quả thực hiện kế hoạch phát triển kinh tế - xã hội, đảm bảo QPAN 6 tháng đầu năm...</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Tài chính</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Tổng hợp</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-blue-100 text-blue-800">Xin ý kiến Đảng ủy</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đã trình Đảng ủy UBND tại Tờ trình số 205/TTr-UBND</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">20</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Báo cáo đánh giá bổ sung kết quả thực hiện kế hoạch phát triển KTXH, QPAN năm 2025</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Tài chính</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Tổng hợp</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Báo cáo số 219/BC-UBND ngày 12/6/2026</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">21</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Báo cáo kết quả triển khai kịch bản điều hành nền kinh tế 6 tháng đầu năm... đạt GRDP 10% trở lên</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Tài chính</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Tổng hợp</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-orange-100 text-orange-800">Lấy ý kiến TV UBND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đang tiếp thu ý kiến TV UBND tỉnh để hoàn chỉnh ký gửi HĐND</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">22</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Báo cáo tình hình thực hiện kế hoạch đầu tư công 6 tháng đầu năm 2026</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Tài chính</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Thượng<br><span class="text-xs text-gray-400">Đầu tư - KT</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đã báo cáo HĐND tỉnh tại Báo cáo số 217/BC-UBND</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">23</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Báo cáo tình hình thực hành tiết kiệm, chống lãng phí 6 tháng đầu năm 2026</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Tài chính</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Hòa<br><span class="text-xs text-gray-400">Đầu tư - KT</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Báo cáo số 220/BC-UBND ngày 12/6/2026</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">24</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết điều chỉnh và phân bổ chi tiết kế hoạch đầu tư công năm 2026 nguồn ngân sách địa phương</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Tài chính</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Thượng<br><span class="text-xs text-gray-400">Đầu tư - KT</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-yellow-100 text-yellow-800">Xin ý kiến BTVTU</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đảng ủy UBND có Tờ trình số 452-TTr/ĐU xin ý kiến BTVTU</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">25</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết phê duyệt quyết toán ngân sách địa phương năm 2025</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Tài chính</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Hòa<br><span class="text-xs text-gray-400">Đầu tư - KT</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-red-100 text-red-800">Chưa trình UBND</span></td>
+                                <td class="px-4 py-3 text-xs text-red-500 font-medium">Nội dung bổ sung mới</td>
+                            </tr>
+
+                            <tr class="bg-blue-50 font-bold text-state-blue group-header">
+                                <td class="px-4 py-2 text-center">V</td>
+                                <td colspan="5" class="px-4 py-2">LĨNH VỰC ĐỒNG CHÍ ĐÀO MỸ - PHÓ CHỦ TỊCH UBND TỈNH CHỈ ĐẠO (05 nội dung)</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">26</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết quy định chính sách hỗ trợ đầu tư hạ tầng kỹ thuật cụm công nghiệp</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Công Thương</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Thượng<br><span class="text-xs text-gray-400">CN & XD</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-yellow-100 text-yellow-800">Xin ý kiến BTVTU</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">BTV TU đã thống nhất. Đang hoàn thiện dự thảo để trình HĐND</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">27</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết phê duyệt Đề án xây dựng tổ chức hoạt động lực lượng Quân báo nhân dân... (Mật)</td>
+                                <td class="px-4 py-3 text-gray-600">Bộ CH Quân sự</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Khoa<br><span class="text-xs text-gray-400">Nội chính</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đã trình HĐND tỉnh tại Tờ trình số 251/TTr-UBND</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">28</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết quy định tiêu chí thành lập Đội dân phòng và số lượng thành viên Đội dân phòng</td>
+                                <td class="px-4 py-3 text-gray-600">Công an tỉnh</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Khoa<br><span class="text-xs text-gray-400">Nội chính</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-yellow-100 text-yellow-800">Xin ý kiến BTVTU</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đảng ủy UBND có Tờ trình số 442-TTr/ĐU xin ý kiến BTVTU</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">29</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết quy định chính sách thu hút nguồn nhân lực chất lượng cao của tỉnh Đắk Lắk</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Nội vụ</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Khoa<br><span class="text-xs text-gray-400">Nội vụ</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-yellow-100 text-yellow-800">Xin ý kiến BTVTU</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đảng ủy UBND có Tờ trình số 450-TTr/ĐU xin ý kiến BTVTU</td>
+                            </tr>
+                            <tr class="data-row">
+                                <td class="px-4 py-3 text-center text-gray-500">30</td>
+                                <td class="px-4 py-3 font-medium text-gray-800">Dự thảo Nghị quyết quy định mức chi phí quản lý thực hiện Pháp lệnh ưu đãi Người có công...</td>
+                                <td class="px-4 py-3 text-gray-600">Sở Nội vụ</td>
+                                <td class="px-4 py-3 text-gray-600">Đ/c Toàn<br><span class="text-xs text-gray-400">Nội vụ</span></td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Đã gửi HĐND</span></td>
+                                <td class="px-4 py-3 text-xs text-gray-500">Đã trình HĐND tỉnh tại Tờ trình số 211/TTr-UBND</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        Chart.defaults.font.family = "'Segoe UI', 'Roboto', sans-serif";
+
+        // Biểu đồ 1: Trạng thái hồ sơ
+        const ctxStatus = document.getElementById('statusChart').getContext('2d');
+        new Chart(ctxStatus, {
+            type: 'doughnut',
+            data: {
+                labels: ['Đã gửi HĐND', 'Xin ý kiến BTVTU', 'Xin ý kiến Đảng ủy', 'Lấy ý kiến TV UBND', 'Chưa trình'],
+                datasets: [{
+                    data: [14, 6, 7, 2, 1],
+                    backgroundColor: ['#10B981', '#F59E0B', '#3B82F6', '#F97316', '#EF4444'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15 } } },
+                cutout: '60%'
+            }
+        });
+
+        // Biểu đồ 2: Tiến độ theo Lãnh đạo
+        const ctxLeader = document.getElementById('leaderChart').getContext('2d');
+        new Chart(ctxLeader, {
+            type: 'bar',
+            data: {
+                labels: ['Chủ tịch UBND', 'Đ/c Nguyên Thảo', 'Đ/c Thiên Văn', 'Đ/c Công Thái', 'Đ/c Đào Mỹ'],
+                datasets: [
+                    { label: 'Đã ký gửi HĐND', data: [2, 3, 3, 3, 3], backgroundColor: '#10B981' },
+                    { label: 'Đang xử lý', data: [1, 1, 8, 3, 2], backgroundColor: '#3B82F6' },
+                    { label: 'Chưa trình', data: [0, 0, 0, 1, 0], backgroundColor: '#EF4444' }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, max: 12 } },
+                plugins: { legend: { position: 'top' } }
+            }
+        });
+
+        // ==========================================
+        // CHỨC NĂNG LỌC ĐA LỚP
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const resetBtn = document.getElementById('resetBtn');
+            const tableBody = document.getElementById('tableBody');
+            const rows = tableBody.querySelectorAll('tr');
+
+            // Lưu trữ trạng thái lọc hiện tại
+            let currentFilters = {
+                search: '',
+                progress: 'all', // all | submitted | unsubmitted
+                type: 'all'      // all | resolution | report
+            };
+
+            // Hàm xử lý việc chuyển đổi UI của các nút lọc
+            function updateActiveButton(groupName, clickedBtn) {
+                const groupBtns = document.querySelectorAll(`button[data-filter-group="${groupName}"]`);
+                groupBtns.forEach(btn => {
+                    btn.classList.remove('bg-state-blue', 'text-white');
+                    btn.classList.add('bg-white', 'text-gray-700');
+                });
+                clickedBtn.classList.remove('bg-white', 'text-gray-700');
+                clickedBtn.classList.add('bg-state-blue', 'text-white');
+            }
+
+            // Hàm áp dụng tất cả các bộ lọc lên bảng
+            function applyFilters() {
+                let currentGroupHeader = null;
+                let groupHasVisibleRows = false;
+
+                rows.forEach(row => {
+                    // Xử lý dòng tiêu đề Nhóm (I, II, III...)
+                    if (row.classList.contains('group-header')) {
+                        if (currentGroupHeader && !groupHasVisibleRows) {
+                            currentGroupHeader.style.display = 'none';
+                        }
+                        currentGroupHeader = row;
+                        groupHasVisibleRows = false;
+                        row.style.display = ''; 
+                    } 
+                    // Xử lý dòng dữ liệu
+                    else if (row.classList.contains('data-row')) {
+                        // Điều kiện 1: Tìm kiếm Text
+                        const textContent = row.textContent.toLowerCase();
+                        const matchSearch = textContent.includes(currentFilters.search);
+
+                        // Điều kiện 2: Tiến độ (Kiểm tra cột Trạng thái - Index 4)
+                        const statusText = row.cells[4].textContent.trim().toLowerCase();
+                        let matchProgress = true;
+                        if (currentFilters.progress === 'submitted') {
+                            matchProgress = !statusText.includes('chưa trình');
+                        } else if (currentFilters.progress === 'unsubmitted') {
+                            matchProgress = statusText.includes('chưa trình');
+                        }
+
+                        // Điều kiện 3: Loại văn bản (Kiểm tra cột Nội dung - Index 1)
+                        const contentText = row.cells[1].textContent.trim().toLowerCase();
+                        let matchType = true;
+                        if (currentFilters.type === 'resolution') {
+                            matchType = contentText.includes('nghị quyết');
+                        } else if (currentFilters.type === 'report') {
+                            matchType = !contentText.includes('nghị quyết');
+                        }
+
+                        // Áp dụng: Chỉ hiển thị nếu thỏa mãn TẤT CẢ điều kiện
+                        if (matchSearch && matchProgress && matchType) {
+                            row.style.display = '';
+                            groupHasVisibleRows = true;
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    }
+                });
+
+                // Ẩn tiêu đề nhóm cuối cùng nếu không có kết quả
+                if (currentGroupHeader && !groupHasVisibleRows) {
+                    currentGroupHeader.style.display = 'none';
+                }
+            }
+
+            // Sự kiện: Gõ vào ô tìm kiếm
+            searchInput.addEventListener('input', (e) => {
+                currentFilters.search = e.target.value.toLowerCase();
+                applyFilters();
+            });
+
+            // Sự kiện: Click vào các nút lọc
+            document.querySelectorAll('button[data-filter-group]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const group = this.getAttribute('data-filter-group');
+                    const value = this.getAttribute('data-filter-value');
+                    
+                    // Cập nhật trạng thái state
+                    currentFilters[group] = value;
+                    
+                    // Đổi màu UI nút
+                    updateActiveButton(group, this);
+                    
+                    // Chạy lại hàm lọc bảng
+                    applyFilters();
+                });
+            });
+
+            // Sự kiện: Nút Đặt lại (Reset)
+            resetBtn.addEventListener('click', () => {
+                // Đặt lại state
+                currentFilters = { search: '', progress: 'all', type: 'all' };
+                searchInput.value = '';
+                
+                // Trả UI các nút về mặc định ('all')
+                ['progress', 'type'].forEach(group => {
+                    const defaultBtn = document.querySelector(`button[data-filter-group="${group}"][data-filter-value="all"]`);
+                    updateActiveButton(group, defaultBtn);
+                });
+                
+                applyFilters();
+                searchInput.focus();
+            });
+        });
+    </script>
+</body>
+</html>
